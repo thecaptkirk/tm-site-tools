@@ -1,0 +1,27 @@
+/* Neutral on purpose: colors and fonts come from the site's theme. */
+.tmst-form { max-width: 620px; }
+.tmst-form .tmst-field { margin: 0 0 16px; }
+.tmst-form label { display: block; margin-bottom: 6px; font-weight: 600; }
+.tmst-form .tmst-opt { font-weight: 400; opacity: .75; }
+.tmst-form input[type="text"],
+.tmst-form input[type="email"],
+.tmst-form input[type="tel"],
+.tmst-form select,
+.tmst-form textarea {
+	box-sizing: border-box; width: 100%; padding: 12px 14px;
+	font: inherit; color: #1b2333; background: #fff;
+	border: 1px solid #8a93a3; border-radius: var(--tmst-form-radius, 8px);
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+.tmst-form input:focus, .tmst-form select:focus, .tmst-form textarea:focus {
+	outline: 0; border-color: var(--tmst-form-accent, #1d2b4f);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tmst-form-accent, #1d2b4f) 25%, transparent);
+}
+.tmst-form .tmst-submit { cursor: pointer; }
+.tmst-form .tmst-submit[disabled] { opacity: .6; cursor: progress; }
+.tmst-form .tmst-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tmst-form .tmst-status { margin: 0; }
+.tmst-form .tmst-status:empty { display: none; }
+.tmst-thanks { font-weight: 600; animation: tmst-in .4s ease both; }
+@keyframes tmst-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .tmst-thanks { animation: none; } }
