@@ -156,6 +156,7 @@ function tmst_signups_render() {
 		);
 		echo $links ? '<div class="tablenav"><div class="tablenav-pages">' . wp_kses_post( $links ) . '</div></div>' : '';
 		if ( current_user_can( 'manage_options' ) ) {
+			echo '<p style="clear:both"><strong>Spam protection:</strong> ' . esc_html( tmst_recaptcha_state() ) . '</p>';
 			tmst_signups_render_conn( $conn, $left );
 		}
 		?>

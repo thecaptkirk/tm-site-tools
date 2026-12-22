@@ -112,6 +112,7 @@ function tmst_signup_shortcode( $atts ) {
 		<p class="tmst-hp" aria-hidden="true"><label>Phone number 2 <input type="text" name="phone_number_2" tabindex="-1" autocomplete="off"></label></p>
 		<p class="tmst-go"><button type="submit" class="wp-element-button tmst-submit"><?php echo esc_html( $a['button'] ); ?></button></p>
 		<p class="tmst-consent"><?php echo esc_html( $a['consent'] ); ?><?php echo $privacy ? ' <a href="' . esc_url( $privacy ) . '">Privacy policy</a>' : ''; ?></p>
+		<?php echo tmst_recaptcha_line(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed HTML. ?>
 		<p class="tmst-status" role="status"><?php echo 'error' === $sent ? 'Please enter a working email address.' : ''; ?></p>
 	</form>
 	<?php endif; ?>
@@ -208,7 +209,7 @@ function tmst_signups_receive( $in ) {
 	} elseif ( preg_match( '#https?:|www\.|\.[a-z]{2,}/#i', $name ) ) {
 		$why = 'A web address in the name';
 	} else {
-		$why = tmst_recaptcha_check( $get( 'recaptcha', 4000 ), $name );
+		$why = tmst_recaptcha_check( $get( 'recaptcha', 4000 ), $name, true );
 	}
 
 	$id = tmst_signups_find( $email );

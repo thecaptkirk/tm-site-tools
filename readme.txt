@@ -3,7 +3,7 @@ Contributors: targetmarketeer
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 
 Your business details, notices, and site care tools, kept in one place by Target Marketeer.
@@ -15,6 +15,10 @@ hours, holiday hours, phone, address, and service area, plus a holiday or closin
 takes itself down. Target Marketeer switches extra modules on per site with a signed module code.
 
 == Changelog ==
+
+= 0.3.1 (2026-12-22) =
+* Sign-ups that skip or fail the reCAPTCHA check go to Spam.
+* Forms say "Protected by reCAPTCHA" when it is on.
 
 = 0.3.0 (2026-12-22) =
 * Email sign-ups: [tm_signup] form, saved under Your Business > Sign-ups, CSV download, and connections for MailerLite, Kit, Mailchimp, or a webhook.

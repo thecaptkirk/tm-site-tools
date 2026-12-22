@@ -25,12 +25,17 @@
 .tmst-thanks { font-weight: 600; animation: tmst-in .4s ease both; }
 .tmst-gift { display: inline-block; margin-top: 14px; }
 
+/* Google allows hiding its corner badge when the form says so in words. */
+.grecaptcha-badge { visibility: hidden; }
+.tmst-guard { font-size: .85em; }
+.tmst-guard a { color: inherit; }
+
 /* Sign-up: one row when there is room */
 .tmst-signup { max-width: 760px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
 .tmst-signup > * { margin: 0 !important; }
 .tmst-signup .tmst-field { flex: 1 1 200px; }
 .tmst-signup .tmst-go { flex: 0 0 auto; }
-.tmst-signup :is(.tmst-consent, .tmst-status) { flex: 1 0 100%; }
+.tmst-signup :is(.tmst-consent, .tmst-guard, .tmst-status) { flex: 1 0 100%; }
 .tmst-signup .tmst-consent { font-size: .85em; }
 .tmst-signup .tmst-consent a { color: inherit; }
 @keyframes tmst-in { from { opacity: 0; transform: translateY(8px); } }

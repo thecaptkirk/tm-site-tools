@@ -139,6 +139,7 @@ function tmst_form_shortcode( $atts ) {
 			<textarea id="<?php echo esc_attr( $id ); ?>-msg" name="message" rows="5" maxlength="5000" required></textarea></p>
 		<p class="tmst-hp" aria-hidden="true"><label>Phone number 2 <input type="text" name="phone_number_2" tabindex="-1" autocomplete="off"></label></p>
 		<p class="tmst-field"><button type="submit" class="wp-element-button tmst-submit"><?php echo esc_html( $a['button'] ); ?></button></p>
+		<?php echo tmst_recaptcha_line(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed HTML. ?>
 		<p class="tmst-status" role="status"><?php echo 'error' === $sent ? 'Please fill in your name, a working email address, and a message.' : ''; ?></p>
 	</form>
 	<?php if ( 'yes' === $sent ) : ?>
