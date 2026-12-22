@@ -1,4 +1,4 @@
-/* Sends [tm_form] without leaving the page. If anything here fails, the form posts the normal way. */
+/* Sends [tm_form] and [tm_signup] without leaving the page. If anything here fails, the form posts the normal way. */
 (function () {
 	var loading;
 
@@ -46,6 +46,13 @@
 						p.setAttribute('role', 'status');
 						p.tabIndex = -1;
 						p.textContent = form.dataset.thanks;
+						if (form.dataset.gift) {
+							var a = document.createElement('a');
+							a.className = 'wp-element-button tmst-gift';
+							a.href = form.dataset.gift;
+							a.textContent = form.dataset.giftLabel;
+							p.append(document.createElement('br'), a);
+						}
 						form.replaceWith(p);
 						p.focus({ preventScroll: true });
 					} else if (j && typeof j.ok === 'boolean') {

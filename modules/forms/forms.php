@@ -46,8 +46,6 @@ function tmst_forms_register() {
 			'capability_type' => 'post',
 		)
 	);
-	wp_register_style( 'tmst-form', TMST_URL . 'modules/forms/form.css', array(), TMST_VERSION );
-	wp_register_script( 'tmst-form', TMST_URL . 'modules/forms/form.js', array(), TMST_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action( 'init', 'tmst_forms_register' );
 
@@ -61,16 +59,6 @@ function tmst_forms_fields( $fields ) {
 	$fields['form_to']          = array(
 		'label'  => 'Send form messages to',
 		'help'   => 'Leave empty to use the email in Business info.',
-		'module' => 'forms',
-	);
-	$fields['recaptcha_site']   = array(
-		'label'  => 'reCAPTCHA v3 site key',
-		'help'   => 'From google.com/recaptcha/admin. Each client site needs its own pair.',
-		'module' => 'forms',
-	);
-	$fields['recaptcha_secret'] = array(
-		'label'  => 'reCAPTCHA v3 secret key',
-		'help'   => 'Without both keys the form still works, with the honeypot only.',
 		'module' => 'forms',
 	);
 	return $fields;
@@ -120,7 +108,7 @@ function tmst_form_shortcode( $atts ) {
 
 	$id     = 'tmst-form-' . $n;
 	$topics = array_filter( array_map( 'trim', explode( ',', $a['topics'] ) ) );
-	$key    = tmst_setting( 'recaptcha_secret' ) ? tmst_setting( 'recaptcha_site' ) : '';
+	$key    = tmst_recaptcha_site_key();
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only, for visitors without JavaScript.
 	$sent = isset( $_GET['tmst_sent'] ) ? sanitize_key( wp_unslash( $_GET['tmst_sent'] ) ) : '';
 
@@ -221,11 +209,7 @@ function tmst_forms_receive( $in ) {
 		return array( 'ok' => false, 'status' => 400, 'message' => 'Please fill in your name, a working email address, and a message.' );
 	}
 
-	// Count per visitor. Only a hash is kept, for ten minutes.
-	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	$key   = 'tmst_form_' . substr( wp_hash( $ip ), 0, 20 );
-	$count = (int) get_transient( $key ) + 1;
-	set_transient( $key, $count, 10 * MINUTE_IN_SECONDS );
+	$count = tmst_visitor_count( 'form' );
 	if ( $count > 20 ) {
 		return array( 'ok' => false, 'status' => 429, 'message' => 'That is a lot of messages at once. Please try again in a few minutes.' );
 	}
@@ -236,7 +220,7 @@ function tmst_forms_receive( $in ) {
 	} elseif ( $count > 5 ) {
 		$why = 'Many messages in a few minutes';
 	} else {
-		$why = tmst_forms_recaptcha( $get( 'recaptcha' ), $ip, $m['message'] );
+		$why = tmst_recaptcha_check( $get( 'recaptcha' ), $m['message'] );
 	}
 
 	$id = wp_insert_post(
@@ -265,42 +249,6 @@ function tmst_forms_receive( $in ) {
 
 	// Spam gets the same answer, so a bot learns nothing.
 	return array( 'ok' => true, 'status' => 200, 'message' => '' );
-}
-
-/**
- * Ask Google about this visitor.
- *
- * @param string $token   Token from the page, or ''.
- * @param string $ip      Visitor address.
- * @param string $message Message text.
- * @return string Why it looks like spam, or '' when it is fine.
- */
-function tmst_forms_recaptcha( $token, $ip, $message ) {
-	$secret = tmst_setting( 'recaptcha_secret' );
-	if ( ! $secret || ! tmst_setting( 'recaptcha_site' ) ) {
-		return '';
-	}
-	// No answer from Google is not proof of anything, so only a link tips it over.
-	$unsure = preg_match( '#https?://|www\.#i', $message ) ? 'Could not check with Google, and the message has a link' : '';
-	if ( '' === $token ) {
-		return $unsure;
-	}
-	$res  = wp_remote_post(
-		'https://www.google.com/recaptcha/api/siteverify',
-		array(
-			'timeout' => 5,
-			'body'    => array(
-				'secret'   => $secret,
-				'response' => $token,
-				'remoteip' => $ip,
-			),
-		)
-	);
-	$body = is_wp_error( $res ) ? null : json_decode( wp_remote_retrieve_body( $res ), true );
-	if ( ! is_array( $body ) || empty( $body['success'] ) || ! isset( $body['score'] ) ) {
-		return $unsure;
-	}
-	return (float) $body['score'] < 0.5 ? 'Google scored it ' . $body['score'] . ' out of 1' : '';
 }
 
 /**

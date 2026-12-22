@@ -23,5 +23,15 @@
 .tmst-form .tmst-status { margin: 0; }
 .tmst-form .tmst-status:empty { display: none; }
 .tmst-thanks { font-weight: 600; animation: tmst-in .4s ease both; }
+.tmst-gift { display: inline-block; margin-top: 14px; }
+
+/* Sign-up: one row when there is room */
+.tmst-signup { max-width: 760px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.tmst-signup > * { margin: 0 !important; }
+.tmst-signup .tmst-field { flex: 1 1 200px; }
+.tmst-signup .tmst-go { flex: 0 0 auto; }
+.tmst-signup :is(.tmst-consent, .tmst-status) { flex: 1 0 100%; }
+.tmst-signup .tmst-consent { font-size: .85em; }
+.tmst-signup .tmst-consent a { color: inherit; }
 @keyframes tmst-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .tmst-thanks { animation: none; } }
