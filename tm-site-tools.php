@@ -3,7 +3,7 @@
  * Plugin Name:       Target Marketeer Site Tools
  * Plugin URI:        https://targetmarketeer.com
  * Description:       Your business details, notices, and site care tools, kept in one place by Target Marketeer.
- * Version:           0.3.2
+ * Version:           0.4.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Target Marketeer
@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TMST_VERSION', '0.3.2' );
+define( 'TMST_VERSION', '0.4.0' );
 define( 'TMST_FILE', __FILE__ );
 define( 'TMST_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TMST_URL', plugin_dir_url( __FILE__ ) );
@@ -70,6 +70,12 @@ function tmst_module_registry() {
 			'file'   => 'modules/business-info/business-info.php',
 			'label'  => 'Business info',
 			'about'  => 'Hours, holiday hours, phone, address, and service area in one place. Feeds the footer, contact page, and Google business markup.',
+			'always' => true,
+		),
+		'security'      => array(
+			'file'   => 'modules/security/security.php',
+			'label'  => 'Security',
+			'about'  => 'Hides usernames and version numbers, turns off author pages and the old xmlrpc.php door, and adds security headers.',
 			'always' => true,
 		),
 		'notices'       => array(

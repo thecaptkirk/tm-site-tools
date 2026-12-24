@@ -15,8 +15,8 @@
  * edits. If a real llms.txt file exists in the site root, the web server serves
  * that instead and this stays out of the way.
  *
- * SITEMAP: WordPress's own sitemap lists user profile pages, which hands out
- * login names. That list is removed. Site search results are kept out of Google.
+ * SEARCH: site search results are kept out of Google. (The users list is taken
+ * out of the sitemap by the Security module, which is on for every site.)
  *
  * @package TM_Site_Tools
  */
@@ -187,20 +187,8 @@ add_action( 'save_post_page', 'tmst_llms_flush' );
 add_action( 'deleted_post', 'tmst_llms_flush' );
 
 /* ---------------------------------------------------------------------------
- * SITEMAP AND SEARCH TIDY-UP
+ * SEARCH TIDY-UP
  * ------------------------------------------------------------------------ */
-
-/**
- * Drop the users list from WordPress's own sitemap.
- *
- * @param WP_Sitemaps_Provider|false $provider Provider.
- * @param string                     $name     Provider name.
- * @return WP_Sitemaps_Provider|false
- */
-function tmst_sitemap_no_users( $provider, $name ) {
-	return 'users' === $name ? false : $provider;
-}
-add_filter( 'wp_sitemaps_add_provider', 'tmst_sitemap_no_users', 10, 2 );
 
 /**
  * Keep site search results out of Google.
