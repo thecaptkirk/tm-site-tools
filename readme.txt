@@ -3,7 +3,7 @@ Contributors: targetmarketeer
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 
 Your business details, notices, and site care tools, kept in one place by Target Marketeer.
@@ -15,6 +15,10 @@ hours, holiday hours, phone, address, and service area, plus a holiday or closin
 takes itself down. Target Marketeer switches extra modules on per site with a signed module code.
 
 == Changelog ==
+
+= 0.5.0 (2026-12-24) =
+* Wrong passwords are limited: 10 for one name, or 50 in all, from one address in 15 minutes.
+* Two-step sign-in for the team, under Users > Two-step sign-in. Each person turns it on, with 10 backup codes.
 
 = 0.4.0 (2026-12-23) =
 * Security, on for every site: usernames and author pages hidden, one login error for a wrong username or password, xmlrpc.php refused, security headers added, and PHP and WordPress versions no longer announced.

@@ -11,6 +11,8 @@
  *    passwords. Jetpack's own signed calls still work where Jetpack is active.
  * 4. Security headers on every page WordPress makes.
  * 5. The PHP and WordPress versions are not announced.
+ * 6. Wrong passwords are limited, and the team can use two-step sign-in
+ *    (login-guard.php).
  *
  * WHY PHP AND NOT .htaccess
  * A bad line in .htaccess takes the whole site down, and hosting that is not
@@ -31,6 +33,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/login-guard.php';
 
 /* ---------------------------------------------------------------------------
  * HEADERS
