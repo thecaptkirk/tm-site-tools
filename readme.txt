@@ -3,7 +3,7 @@ Contributors: targetmarketeer
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 
 Your business details, notices, and site care tools, kept in one place by Target Marketeer.
@@ -15,6 +15,9 @@ hours, holiday hours, phone, address, and service area, plus a holiday or closin
 takes itself down. Target Marketeer switches extra modules on per site with a signed module code.
 
 == Changelog ==
+
+= 0.3.2 (2026-12-23) =
+* Tapping a picture, link, or button on a phone no longer leaves an outline or a gray flash. The outline for keyboard users stays.
 
 = 0.3.1 (2026-12-22) =
 * Sign-ups that skip or fail the reCAPTCHA check go to Spam.

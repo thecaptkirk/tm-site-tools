@@ -3,7 +3,7 @@
  * Plugin Name:       Target Marketeer Site Tools
  * Plugin URI:        https://targetmarketeer.com
  * Description:       Your business details, notices, and site care tools, kept in one place by Target Marketeer.
- * Version:           0.3.1
+ * Version:           0.3.2
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Target Marketeer
@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TMST_VERSION', '0.3.1' );
+define( 'TMST_VERSION', '0.3.2' );
 define( 'TMST_FILE', __FILE__ );
 define( 'TMST_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TMST_URL', plugin_dir_url( __FILE__ ) );
@@ -106,6 +106,7 @@ require_once TMST_PATH . 'includes/modules.php';
 require_once TMST_PATH . 'includes/self-update.php';
 require_once TMST_PATH . 'includes/settings-page.php';
 require_once TMST_PATH . 'includes/spam-guard.php';
+require_once TMST_PATH . 'includes/tap.php';
 
 foreach ( tmst_enabled_modules() as $tmst_key ) {
 	$tmst_registry = tmst_module_registry();
